@@ -9,12 +9,22 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.ResourceLocation;
 
+/**
+ * Main team screen shown when the player is in a team.
+ * Displays team members and management options.
+ */
 public class TeamsMainScreen extends TeamsScreen {
 
+    /** Width of the screen */
     static final int WIDTH = 256;
+    /** Height of the screen */
     static final int HEIGHT = 166;
     private static final ResourceLocation TEXTURE = new ResourceLocation(TeamsHUD.MODID, "textures/gui/screen_background.png");
 
+    /**
+     * Creates a main team screen.
+     * @param parent The parent screen
+     */
     public TeamsMainScreen(Screen parent) {
         super(parent, ModComponents.TEAMS_MENU_TITLE);
     }
@@ -45,6 +55,15 @@ public class TeamsMainScreen extends TeamsScreen {
         addRenderableWidget(Button.builder(ModComponents.INVITE_TEXT,button -> minecraft.setScreen(new TeamsInviteScreen(this)))
                 .bounds(this.width / 2  - 40, y + HEIGHT - 30, 80, 20).build());
         addRenderableWidget(Button.builder(ModComponents.GO_BACK_TEXT, button -> minecraft.setScreen(parent)).bounds(this.width / 2  + 45, y + HEIGHT - 30, 80, 20).build());
+        
+        // Add HUD lock toggle button (above the bottom row)
+        addRenderableWidget(Button.builder(ModComponents.TOGGLE_HUD_LOCK_TEXT, button -> {
+            if (com.t2pellet.teams.client.ui.hud.HudDragManager.isLocked()) {
+                // Unlock and open drag screen
+                com.t2pellet.teams.client.ui.hud.HudDragManager.toggleLock();
+                minecraft.setScreen(new HudDragScreen());
+            }
+        }).bounds(this.width / 2 - 60, y + HEIGHT - 55, 120, 20).build());
     }
 
     @Override
@@ -62,6 +81,9 @@ public class TeamsMainScreen extends TeamsScreen {
         return TEXTURE;
     }
 
+    /**
+     * Refreshes this screen or returns to parent if team was left.
+     */
     public void refresh() {
         if (!ClientTeam.INSTANCE.isInTeam()) {
             minecraft.setScreen(parent);

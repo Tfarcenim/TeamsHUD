@@ -7,7 +7,12 @@ import com.t2pellet.teams.client.ui.menu.TeamsScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 class ClientTeamImpl implements ClientTeam {
 
@@ -79,7 +84,7 @@ class ClientTeamImpl implements ClientTeam {
             teammate.health = health;
             teammate.hunger = hunger;
         } else {
-            TeamsHUD.LOGGER.warn("Tried updating player with UUID " + player + "but they are not in this clients team");
+            TeamsHUD.LOGGER.warn("Tried updating player with UUID {} but they are not in this client's team", player);
         }
     }
 
